@@ -22,7 +22,7 @@ PATTERNS = [
 SKIP_DIRS = {'.git', 'node_modules'}
 SKIP_FILES = {'privacy_check.py'}
 # Author metadata is public on purpose. Only the institution-name and name checks are relaxed there.
-AUTHOR_FILES = {'CITATION.cff', '.zenodo.json', 'LICENSE', 'LICENSE-DATA', 'README.html', 'START_HERE.html'}
+AUTHOR_FILES = {'CITATION.cff', '.zenodo.json', 'LICENSE', 'LICENSE-DATA', 'README.html', 'README.md', 'START_HERE.html'}
 hits = []
 for dp, dn, fn in os.walk(ROOT):
     dn[:] = [d for d in dn if d not in SKIP_DIRS]

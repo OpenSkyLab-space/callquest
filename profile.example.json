@@ -1,0 +1,17 @@
+{
+  "verze": 1,
+  "jazyk": "cs",
+  "role": ["doktorand"],
+  "obory": ["dpz", "les"],
+  "partneri": [],
+  "kapacita": { "osoby": 2, "dni_tydne": 2 },
+  "razeni": "termin",
+  "skryte": [],
+  "sledovane": [],
+  "hodnoceni": {},
+  "pracnost": {},
+  "stav": {},
+  "vlastni_vyzvy": [],
+  "soupisy": [],
+  "vahy": {}
+}

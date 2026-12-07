@@ -1,0 +1,185 @@
+{
+ "poznamka": "Watched provider sites, built from the links in data/calls.json. Default scope: Czech Republic and EU. Edit freely; the update skill checks these first.",
+ "weby": [
+  {
+   "host": "ec.europa.eu",
+   "polozek": 8
+  },
+  {
+   "host": "tacr.gov.cz",
+   "polozek": 6
+  },
+  {
+   "host": "www.visegradfund.org",
+   "polozek": 5
+  },
+  {
+   "host": "www.egu.eu",
+   "polozek": 3
+  },
+  {
+   "host": "gacr.cz",
+   "polozek": 3
+  },
+  {
+   "host": "eo4society.esa.int",
+   "polozek": 2
+  },
+  {
+   "host": "erasmus-plus.ec.europa.eu",
+   "polozek": 2
+  },
+  {
+   "host": "www.dzs.cz",
+   "polozek": 2
+  },
+  {
+   "host": "nlnet.nl",
+   "polozek": 2
+  },
+  {
+   "host": "www.cost.eu",
+   "polozek": 2
+  },
+  {
+   "host": "www.businessinfo.cz",
+   "polozek": 2
+  },
+  {
+   "host": "www.iriscc.eu",
+   "polozek": 1
+  },
+  {
+   "host": "fondrozvoje.cesnet.cz",
+   "polozek": 1
+  },
+  {
+   "host": "www.fondbudoucnosti.cz",
+   "polozek": 1
+  },
+  {
+   "host": "codeforearth.ecmwf.int",
+   "polozek": 1
+  },
+  {
+   "host": "www.dbu.de",
+   "polozek": 1
+  },
+  {
+   "host": "www.cei.int",
+   "polozek": 1
+  },
+  {
+   "host": "www.prf.jcu.cz",
+   "polozek": 1
+  },
+  {
+   "host": "www.czu.cz",
+   "polozek": 1
+  },
+  {
+   "host": "www.daad.cz",
+   "polozek": 1
+  },
+  {
+   "host": "www.daad.de",
+   "polozek": 1
+  },
+  {
+   "host": "www.fulbright.cz",
+   "polozek": 1
+  },
+  {
+   "host": "www.ceepus.info",
+   "polozek": 1
+  },
+  {
+   "host": "mze.gov.cz",
+   "polozek": 1
+  },
+  {
+   "host": "marie-sklodowska-curie-actions.ec.europa.eu",
+   "polozek": 1
+  },
+  {
+   "host": "cz.usembassy.gov",
+   "polozek": 1
+  },
+  {
+   "host": "www.it4i.cz",
+   "polozek": 1
+  },
+  {
+   "host": "standict.eu",
+   "polozek": 1
+  },
+  {
+   "host": "28digital.eu",
+   "polozek": 1
+  },
+  {
+   "host": "eosc.eu",
+   "polozek": 1
+  },
+  {
+   "host": "grants-tenders.efi.int",
+   "polozek": 1
+  },
+  {
+   "host": "systematic-paris-region.org",
+   "polozek": 1
+  },
+  {
+   "host": "nostradamus-project.eu",
+   "polozek": 1
+  },
+  {
+   "host": "mission-soil-platform.ec.europa.eu",
+   "polozek": 1
+  },
+  {
+   "host": "optak.gov.cz",
+   "polozek": 1
+  },
+  {
+   "host": "www.nadacecez.cz",
+   "polozek": 1
+  },
+  {
+   "host": "erasmusplus.oead.at",
+   "polozek": 1
+  },
+  {
+   "host": "www.biodiversa.eu",
+   "polozek": 1
+  },
+  {
+   "host": "www.esa.int",
+   "polozek": 1
+  },
+  {
+   "host": "www.btha.de",
+   "polozek": 1
+  },
+  {
+   "host": "www.eeagrants.cz",
+   "polozek": 1
+  },
+  {
+   "host": "www.malvernpanalytical.com",
+   "polozek": 1
+  },
+  {
+   "host": "www.nationalgeographic.org",
+   "polozek": 1
+  },
+  {
+   "host": "msmt.gov.cz",
+   "polozek": 1
+  },
+  {
+   "host": "opjak.cz",
+   "polozek": 1
+  }
+ ]
+}

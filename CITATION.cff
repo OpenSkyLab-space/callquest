@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite it as below."
+title: "CallQuest: standalone overview of grant calls"
+version: 1.0.0
+date-released: 2026-12-07
+license: MIT
+doi: 10.5281/zenodo.24932062
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24932061
+    description: "Concept DOI, always resolves to the latest version"
+abstract: "Standalone static web app and data snapshot (December 2026, Czech Republic and EU) for keeping track of grant calls: filters, planner, explainable match score. Scope: the Czech research environment. No server, no account. Created within the OpenSkyLab.space (OSL) activities."
+keywords: [grant calls, research funding, planner, open data, Czech Republic, EU, GA ČR, TA ČR]
+authors:
+  - family-names: "Komárek"
+    given-names: "Jan"
+    affiliation: "Czech University of Life Sciences Prague"
+    orcid: "https://orcid.org/0000-0002-3505-6755"

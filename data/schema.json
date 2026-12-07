@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Grant overview data and profile / Data a profil přehledu grantů",
+  "description": "calls = the data snapshot (data/calls.json). profile = the personal settings file profile.json. Dates are YYYY-MM-DD. Amounts are in EUR.",
+  "$defs": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "stav_vyzvy": { "enum": ["otevreno", "pevny_termin", "ohlaseno", "harmonogram", "nevyhlaseno", "prubezne", "bez_terminu", "uzavreno", "ukonceno", "neovereno"] },
+    "jistota": { "enum": ["overeno", "harmonogram", "odhad", "neovereno"] },
+    "labels": { "type": "array", "items": { "type": "string" }, "description": "keys from slovnik.cs of the same name" },
+    "radek": {
+      "type": "object",
+      "required": ["id", "name", "stav_vyzvy", "stav_text"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string" },
+        "group": { "enum": ["mekke", "veda"], "description": "mekke = smaller and softer sources, veda = research grants" },
+        "sekce": { "type": "string", "description": "thematic section (programmes without a deadline)" },
+        "start": { "$ref": "#/$defs/date" }, "end": { "$ref": "#/$defs/date", "description": "the (last) deadline; start = end means one deadline, otherwise a submission window" },
+        "more": { "type": "array", "items": { "$ref": "#/$defs/date" }, "description": "further deadlines of the same call" },
+        "est": { "type": "boolean", "description": "the date is an estimate or unverified" },
+        "label": { "type": "string" },
+        "zdroj": { "type": "string", "format": "uri", "description": "main link to the call" },
+        "jistota": { "$ref": "#/$defs/jistota" },
+        "overeno": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }], "description": "date of the last check at the source" },
+        "castka_eur": { "type": ["number", "null"] }, "castka_pozn": { "type": "string" },
+        "prace_dni": { "type": ["number", "null"], "description": "DEFAULT ESTIMATE of person-days to write one proposal, not a fact; override it in the profile (pracnost)" },
+        "uspesnost": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "share of supported proposals in the last round, only where the provider published it" },
+        "uspesnost_zdroj": { "type": ["string", "null"], "description": "where the success rate comes from; required when uspesnost is set" },
+        "stav_vyzvy": { "$ref": "#/$defs/stav_vyzvy" },
+        "stav_text": { "type": "string", "minLength": 1, "description": "one sentence about the call status, never empty" },
+        "typ": { "$ref": "#/$defs/labels" }, "pro": { "$ref": "#/$defs/labels" }, "obory": { "$ref": "#/$defs/labels", "description": "vse = no field restriction (matches every field filter)" }, "partner": { "$ref": "#/$defs/labels", "description": "who the proposal needs; empty = nobody" }
+      }
+    }
+  },
+  "properties": {
+    "calls": {
+      "type": "object", "required": ["verze", "snimek", "slovnik", "rows", "programy"],
+      "properties": {
+        "verze": { "type": "string" }, "snimek": { "$ref": "#/$defs/date" }, "kurz_czk_eur": { "type": "number" },
+        "slovnik": { "type": "object", "description": "labels per language: {cs:{typ,pro,obory,partner}, en:{...}}; both languages need the same keys" },
+        "rows": { "type": "array", "items": { "$ref": "#/$defs/radek" }, "description": "calls with a deadline (end is set)" },
+        "programy": { "type": "array", "items": { "$ref": "#/$defs/radek" }, "description": "programmes without a deadline, rolling or announced" },
+        "archiv": { "type": "array", "items": { "type": "object", "required": ["id", "name", "skoncila", "jak", "zdroj"] } }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "verze": { "const": 1 },
+        "jazyk": { "enum": ["cs", "en"] },
+        "role": { "type": "array", "items": { "enum": ["student", "doktorand", "postdok", "senior", "instituce"] } },
+        "obory": { "type": "array", "items": { "enum": ["vse", "dpz", "drony", "les", "zemedelstvi", "biodiverzita", "klima", "geovedy", "data", "ai"] } },
+        "partneri": { "type": "array", "items": { "enum": ["firma", "konsorcium", "zahranicni", "DE", "AT", "PL", "V4", "NO", "US"] }, "description": "partners you already have" },
+        "kapacita": { "type": "object", "properties": { "osoby": { "type": "number", "minimum": 1, "maximum": 50 }, "dni_tydne": { "type": "number", "minimum": 0.5, "maximum": 5 } } },
+        "razeni": { "enum": ["termin", "eurden", "uspesnost", "nazev", "skore"] },
+        "stitky": { "type": "object", "description": "own labels: {obory:{moje:{cs:'Moje téma',en:'My topic'}}} for typ, pro, obory, partner" },
+        "skryte": { "type": "array", "items": { "type": "string" }, "description": "ids of hidden calls" },
+        "sledovane": { "type": "array", "items": { "type": "string" }, "description": "ids of followed calls" },
+        "hodnoceni": { "type": "object", "description": "{id: {verdikt: A|B|C|D, poznamka: text}}" },
+        "pracnost": { "type": "object", "description": "{id: person-days} overrides prace_dni" },
+        "stav": { "type": "object", "description": "{id: {stav: napad|psani|podano|prijato|zamitnuto|nepodano, zmena: date, poznamka: text}}" },
+        "vlastni_vyzvy": { "type": "array", "items": { "$ref": "#/$defs/radek" }, "description": "calls you added yourself" },
+        "soupisy": { "type": "array", "description": "[{id, name, popis, q:{typ,pro,obor,bp,hd}, ids:[], vyrazene:[]}]" },
+        "vahy": { "type": "object", "description": "overrides of the match score weights, see the Settings tab" }
+      }
+    }
+  }
+}

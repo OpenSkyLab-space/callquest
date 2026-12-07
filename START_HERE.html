@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here / Začněte tady – CallQuest</title>
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--ink:#1c2230;--mut:#5c6678;--line:#d3d8e0;--accent:#1f5fbf;--warnbg:#fdf0dc;--tint:#e6effc;font-size:17px}
+@media (prefers-color-scheme:dark){:root{--bg:#12161d;--surface:#1a202a;--ink:#e8ecf3;--mut:#9aa4b5;--line:#2e3644;--accent:#6aa3ff;--warnbg:#33260f;--tint:#1b2a45}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+main{max-width:46rem;margin:0 auto;padding:1.2rem 1rem 3rem}
+h1{font-size:1.7rem;margin:.2rem 0 .3rem}h2{font-size:1.2rem;margin:1.8rem 0 .4rem}
+a{color:var(--accent)}code{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 .3em;font-size:.92em}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem .8rem 3.2rem;margin:.7rem 0;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:.9rem;top:.7rem;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent);color:#fff;text-align:center;font-weight:700;line-height:1.7rem}
+.note{background:var(--warnbg);border-radius:8px;padding:.6rem .9rem}
+.mut{color:var(--mut);font-size:.9rem}
+.box{background:var(--tint);border:3px solid var(--accent);border-radius:12px;padding:.8rem 1.2rem 1rem;margin:1.2rem 0;box-shadow:0 2px 10px rgba(31,95,191,.25)}.box h3{margin:.1rem 0 .6rem;font-size:1.25rem;color:var(--accent)}.box ol{margin:.3rem 0;padding-left:1.4rem}.box li{margin:.45rem 0}.box code{background:var(--surface)}
+nav.lang{display:flex;gap:.5rem;justify-content:flex-end}
+nav.lang a{border:1px solid var(--line);border-radius:6px;padding:.1rem .6rem;text-decoration:none;background:var(--surface)}
+.js [lang=cs].hide,.js [lang=en].hide{display:none}
+section[lang]+section[lang]{border-top:3px double var(--line);margin-top:2.5rem;padding-top:1rem}
+.js section[lang]+section[lang]{border:0;margin:0;padding:0}
+</style>
+</head>
+<body>
+<main>
+<nav class="lang" aria-label="Language / Jazyk"><a href="#cs" data-l="cs">Česky</a><a href="#en" data-l="en">English</a></nav>
+
+<section lang="en" id="en">
+<h1>Start here</h1>
+<p>CallQuest is a web page that keeps track of grant calls. You need no server, no account and no programming. Three steps.</p>
+<ol class="steps">
+<li><b>Unzip the package and double-click <code>index.html</code>.</b> It opens in your browser.</li>
+<li><b>A welcome page appears.</b> Click “Copy text for the AI” and paste it into Claude, ChatGPT or another AI assistant. It asks a few questions (your role, fields, partners, how much time you have for writing) and returns the text of a <code>profile.json</code> file.</li>
+<li><b>Paste that text back into the app</b> (the “Paste profile text” box) or upload the <code>profile.json</code> file with the button. Done: the app now shows the calls that fit your profile.</li>
+</ol>
+<p>If you would rather not use an AI, choose “Set up myself” or “Just look around” on the welcome page. You can change the profile any time in Settings.</p>
+<h2>If something goes wrong</h2>
+<ul>
+<li>If the app rejects the profile, it lists which field is wrong. The button “Copy error for the AI” copies the description of the error. Paste it back into the conversation and ask for a fix.</li>
+<li>Settings are stored only in your browser. For a backup, or to move to another computer, use “Download profile.json” in Settings.</li>
+<li>If the page stays empty, use a current Chrome, Edge, Firefox or Safari and check that JavaScript is enabled. Only Chromium was tested.</li>
+</ul>
+<p class="note">The app sends nothing anywhere. Still, do not paste confidential plans or unsubmitted proposals into public AI tools.</p>
+<h2>Updating the data (optional, second step)</h2>
+<p>The data are a snapshot and deadlines go stale within weeks, so the data are updated by an AI assistant that can browse the web and edit files (for example Claude Code). It checks the deadlines at the providers, adds new calls and archives finished ones. Check every deadline at the provider before you rely on it.</p>
+<div class="box">
+<h3 id="update">How to update the data: three steps</h3>
+<ol>
+<li>Use an AI agent that can browse the web and edit files (for example Claude Code or another coding agent) in one of two ways: <b>on your computer</b> with access to this folder, <b>or on the web</b> with this folder uploaded to a repository (for example on GitHub).</li>
+<li>Paste this one request and wait until it finishes: <br><code>Update the data in this folder: follow kit/skill-update/SKILL.md, run the checks and tell me what changed and what you could not verify.</code></li>
+<li>Read the agent’s report, then reload <code>index.html</code> in the browser. Your profile stays. Done.</li>
+</ol>
+<p class="mut">The agent makes the backup copy, runs the checks and builds the data file itself. Doing those parts by hand is described below and in <code>kit/README.md</code>.</p>
+<p><b>Option without installing anything:</b> in <i>Settings → Update the data</i> copy the request, give it together with your <code>data/calls.json</code> to a chat AI that can search the web, and load its JSON answer back in the same place. A chat usually checks fewer entries than an agent does. The app checks the answer before it uses it, and “Restore the original data” undoes it. The data stay in this browser only. This route is tested in the app, but not yet with a real chat AI.</p>
+</div>
+<p class="mut">Details, the weekly schedule and the limits: <a href="README.html">README.html</a> and <code>kit/README.md</code>.</p>
+<p class="mut">More: <a href="README.html">README.html</a> (what the app does, limits, licences, how to cite).</p>
+</section>
+
+<section lang="cs" id="cs">
+<h1>Začněte tady</h1>
+<p>CallQuest je webová stránka, která hlídá grantové výzvy. Nepotřebujete server, účet ani programování. Stačí tři kroky.</p>
+<ol class="steps">
+<li><b>Rozbalte zip a dvojklikem otevřete soubor <code>index.html</code>.</b> Otevře se v prohlížeči.</li>
+<li><b>Zobrazí se uvítací stránka.</b> Klikněte na „Zkopírovat text pro AI“ a vložte ho do Claude, ChatGPT nebo jiného AI asistenta. Asistent se vás zeptá na pár věcí (role, obory, partneři, kolik času máte na psaní) a vrátí text souboru <code>profile.json</code>.</li>
+<li><b>Vložte ten text zpátky do aplikace</b> (políčko „Vložit text profilu“) nebo nahrajte soubor <code>profile.json</code> tlačítkem. Hotovo, aplikace ukáže výzvy podle vašeho profilu.</li>
+</ol>
+<p>Kdybyste AI nechtěli používat, vyberte na uvítací stránce „Nastavit sám“ nebo „Jen se podívat“. Profil jde kdykoli změnit v Nastavení.</p>
+<h2>Když se něco pokazí</h2>
+<ul>
+<li>Když aplikace profil odmítne, vypíše, které pole je špatně. Tlačítko „Zkopírovat chybu pro AI“ zkopíruje popis chyby. Vložte ho zpátky do konverzace s AI a požádejte o opravu.</li>
+<li>Nastavení se ukládá jen ve vašem prohlížeči. Pro zálohu a přenos na jiný počítač použijte v Nastavení „Stáhnout profile.json“.</li>
+<li>Když zůstane stránka prázdná, použijte aktuální Chrome, Edge, Firefox nebo Safari a zkontrolujte, že je zapnutý JavaScript. Testováno bylo jen v Chromiu.</li>
+</ul>
+<p class="note">Aplikace nikam nic neposílá. Do veřejných AI ale nevkládejte důvěrné plány ani nepodané žádosti.</p>
+<h2>Aktualizace dat (volitelné, druhý krok)</h2>
+<p>Data jsou snímek a termíny zastarají během týdnů, proto se data aktualizují pomocí AI asistenta, který umí procházet web a upravovat soubory (například Claude Code). Ověří termíny u poskytovatelů, doplní nové výzvy a skončené přesune do archivu. Každý termín si před použitím ověřte u poskytovatele.</p>
+<div class="box">
+<h3 id="update-cs">Jak aktualizovat data: tři kroky</h3>
+<ol>
+<li>Použijte AI agenta, který umí procházet web a upravovat soubory (například Claude Code nebo jiného programátorského agenta), jedním ze dvou způsobů: <b>na počítači</b> s přístupem k této složce, <b>nebo na webu</b> s touto složkou nahranou v repozitáři (například na GitHubu).</li>
+<li>Vložte tento jeden požadavek a počkejte, až agent skončí: <br><code>Aktualizuj data v této složce: řiď se souborem kit/skill-update/SKILL.md, spusť kontroly a napiš mi, co se změnilo a co se nepodařilo ověřit.</code></li>
+<li>Přečtěte si zprávu agenta a pak znovu načtěte <code>index.html</code> v prohlížeči. Váš profil zůstane. Hotovo.</li>
+</ol>
+<p class="mut">Zálohu, kontroly a sestavení datového souboru udělá agent sám. Ruční provedení těchto částí je popsáno níže a v <code>kit/README.md</code>.</p>
+<p><b>Možnost bez instalace:</b> v <i>Nastavení → Aktualizovat data</i> zkopírujte zadání, dejte ho spolu se souborem <code>data/calls.json</code> chatu s AI, který umí hledat na webu, a jeho odpověď ve formátu JSON načtěte zpátky na stejném místě. Chat obvykle ověří méně položek než agent. Aplikace odpověď před použitím zkontroluje a „Vrátit původní data“ ji zruší. Data zůstávají jen v tomto prohlížeči. Tato cesta je otestovaná v aplikaci, ale ještě ne se skutečným chatem s AI.</p>
+</div>
+<p class="mut">Podrobnosti, týdenní plán a omezení: <a href="README.html?lang=cs">README.html</a> a <code>kit/README.md</code>.</p>
+<p class="mut">Další informace: <a href="README.html">README.html</a> (co aplikace umí, omezení, licence, jak citovat).</p>
+</section>
+</main>
+<script>
+(function(){
+  var d=document.documentElement;d.className+=' js';
+  var q=(location.search.match(/[?&]lang=(cs|en)/)||[])[1];
+  var h=(location.hash.match(/^#(cs|en)$/)||[])[1];
+  var l=q||h||((navigator.language||'en').slice(0,2)==='cs'?'cs':'en');
+  function set(x){
+    var s=document.querySelectorAll('section[lang]');
+    for(var i=0;i<s.length;i++){s[i].className=s[i].lang===x?'':'hide';}
+    d.lang=x;
+    var main=document.querySelector('main');main.insertBefore(document.getElementById(x),document.querySelector('section[lang]'));
+  }
+  set(l);
+  var a=document.querySelectorAll('nav.lang a');
+  for(var i=0;i<a.length;i++){a[i].addEventListener('click',function(e){e.preventDefault();set(this.getAttribute('data-l'));});}
+})();
+</script>
+</body>
+</html>

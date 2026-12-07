@@ -1,0 +1,11 @@
+{
+  "title": "CallQuest: standalone overview of grant calls",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "publication_date": "2026-12-07",
+  "description": "Standalone static web app and data snapshot (December 2026, Czech Republic and EU) for a small research team to keep track of grant calls: filters, full-text search, a planner showing when to start writing and where deadlines collide, an explainable match score, own preparation status and success rate. Runs from a file in the browser; no server, no account, no network access. Personal settings in a profile.json file, which an AI assistant can help to create. Updated data can be loaded in the app (Settings) or produced with the optional kit. Release without a promise of data updates; later versions are technical fixes only. Czech and English interface. Scope: the Czech research environment (national providers such as GA ČR and TA ČR plus EU and international programmes open to Czech applicants), not a general international grant search. Created within the OpenSkyLab.space (OSL) activities. Code: MIT; data and texts: CC BY 4.0.",
+  "keywords": ["grant calls", "research funding", "planner", "open data", "Czech Republic", "EU", "GA ČR", "TA ČR"],
+  "license": "MIT",
+  "language": "eng",
+  "creators": [{ "name": "Komárek, Jan", "affiliation": "Czech University of Life Sciences Prague", "orcid": "0000-0002-3505-6755" }]
+}
